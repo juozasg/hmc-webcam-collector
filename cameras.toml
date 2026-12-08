@@ -1,0 +1,60 @@
+# hmc-webcam-collector configuration.
+# Copy to /etc/hmc-webcam-collector/cameras.toml on the VPS and edit there.
+
+# Where frames, cameras.json and the per-camera indexes are written.
+archive_root = "/mnt/hmc-data/webcams"
+
+# If set, the run fails early unless this path is a mounted filesystem.
+# Protects against writing into the bare mount point when the Storage Box
+# mount has dropped. Set to "" to disable (e.g. for local testing).
+require_mount = "/mnt/hmc-data"
+
+# A frame is "night" when the sun is lower than this many degrees at the
+# camera position at the frame time. -3 keeps most of civil twilight as day.
+night_sun_elevation_deg = -3.0
+
+# Camera counts as stale (an error) if Windy's newest frame is older than this.
+stale_hours = 6
+
+# Error when the archive filesystem is fuller than this.
+disk_max_percent = 90
+
+[http]
+# Pause between requests, seconds. Be polite: these are unofficial endpoints.
+request_delay_s = 0.5
+timeout_s = 30
+user_agent = "hmc-webcam-collector/0.1 (research archive; +https://github.com/juozasg/hmc-webcam-collector)"
+# Extra request headers, only if the plain request is refused from the VPS:
+# headers = { Origin = "https://www.windy.com", Referer = "https://www.windy.com/" }
+
+# One [[camera]] block per webcam. `id` is the number in the windy.com URL,
+# `slug` names the folder: <archive_root>/<id>-<slug>/
+[[camera]]
+id = 1719052425
+slug = "juodkrante"
+note = "Neringa: Juodkrante, Baltic side (LT)"
+
+[[camera]]
+id = 1497751860
+slug = "hel"
+note = "Hel: beach (PL)"
+
+[[camera]]
+id = 1761614853
+slug = "jastrzebia-gora"
+note = "Jastrzebia Gora beach (PL)"
+
+[[camera]]
+id = 1530806889
+slug = "bialogora"
+note = "Bialogora beach (PL)"
+
+[[camera]]
+id = 1732625767
+slug = "bansin"
+note = "Heringsdorf: Kaiserbaeder Usedom - Bansin (DE)"
+
+[[camera]]
+id = 1276678461
+slug = "trassenheide"
+note = "Trassenheide Strand, towards Seebruecke Zinnowitz (DE), 640x480 source"
