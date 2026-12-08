@@ -1,0 +1,12 @@
+[Unit]
+Description=Collect Windy webcam frames every 6 hours
+
+[Timer]
+# 00:20, 06:20, 12:20 and 18:20 server time, plus up to 10 min jitter.
+OnCalendar=*-*-* 00/6:20:00
+RandomizedDelaySec=10min
+# Run a missed collection right after boot.
+Persistent=true
+
+[Install]
+WantedBy=timers.target

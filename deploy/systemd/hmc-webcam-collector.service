@@ -1,0 +1,16 @@
+[Unit]
+Description=Collect Windy webcam frames into the archive
+Documentation=https://github.com/juozasg/hmc-webcam-collector
+Wants=network-online.target
+After=network-online.target
+# Wait for the Storage Box mount. The collector also checks require_mount itself.
+RequiresMountsFor=/mnt/hmc-data
+
+[Service]
+Type=oneshot
+# HC_PING_URL and SMTP_* live here (mode 600), not in the repo.
+EnvironmentFile=-/etc/hmc-webcam-collector/collector.env
+ExecStart=/opt/hmc-webcam-collector/.venv/bin/hmc-webcam -v -c /etc/hmc-webcam-collector/cameras.toml collect
+# The first run backfills ~31 days for every camera and takes about an hour.
+TimeoutStartSec=3h
+Nice=10

@@ -1,0 +1,10 @@
+[Unit]
+Description=Email the weekly webcam archive report
+Wants=network-online.target
+After=network-online.target
+RequiresMountsFor=/mnt/hmc-data
+
+[Service]
+Type=oneshot
+EnvironmentFile=-/etc/hmc-webcam-collector/collector.env
+ExecStart=/opt/hmc-webcam-collector/.venv/bin/hmc-webcam -c /etc/hmc-webcam-collector/cameras.toml report --days 7 --email
